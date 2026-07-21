@@ -1,0 +1,18 @@
+@echo off
+:: Galaxy S26 Modular Flash Helper
+
+:flash_all_divided
+echo [S26 Helper] Sequential flashing initiated...
+call :flash_boot
+call :flash_system
+goto :eof
+
+:flash_boot
+echo [S26 Helper] Flashing Boot partition...
+fastboot flash boot boot.img
+goto :eof
+
+:flash_system
+echo [S26 Helper] Flashing System partition...
+fastboot flash system system.img
+goto :eof

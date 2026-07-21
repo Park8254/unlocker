@@ -1,0 +1,23 @@
+@echo off
+:: Galaxy A16 Partition Flash & Dump Helper
+
+:flash_system
+echo [A16 Helper] Flashing OS System partition...
+fastboot flash system system.img
+goto :eof
+
+:flash_boot
+echo [A16 Helper] Flashing Boot (Kernel) partition...
+fastboot flash boot boot.img
+goto :eof
+
+:flash_vendor
+echo [A16 Helper] Flashing Vendor partition...
+fastboot flash vendor vendor.img
+goto :eof
+
+:dump_partitions
+echo [A16 Helper] Extracting OS partitions (Backup)...
+adb shell su -c "dd if=/dev/block/by-name/boot of=/sdcard/boot_backup.img"
+adb pull /sdcard/boot_backup.img ./
+goto :eof

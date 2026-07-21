@@ -1,0 +1,17 @@
+@echo off
+:: ADB & Fastboot Connection Helper
+
+:check_adb
+echo [ADB Helper] Checking ADB connection...
+adb devices
+goto :eof
+
+:reboot_bootloader
+echo [ADB Helper] Rebooting to Bootloader (Fastboot Mode)...
+adb reboot bootloader
+goto :eof
+
+:check_fastboot
+echo [ADB Helper] Checking Fastboot connection...
+fastboot devices
+goto :eof
